@@ -1,0 +1,102 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "application:HTML5EmptySiteTemplate",
+      "name": "HTML5EmptySiteTemplate",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sodejm/HTML5EmptySiteTemplate"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:azuredeploy.json",
+      "name": "azuredeploy.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4139f5851cfa1a0874438d3b163ac920f906d2ef3576da7c62db6c9fe3a4faeb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:favicon.ico",
+      "name": "favicon.ico",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8665fbf4d4842dfd91c742fb6936ad6eec4f65badddf1f464a2f45c401f2b68a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:index.html",
+      "name": "index.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41f1215fbe82b5b11e2e858dd2cab96d1b3cb2afb1f3883cd69dd0d489810017"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "https://pixabay.com/static/uploads/photo/2016/04/15/07/48/poppy-1330450_960_720.jpg",
+      "name": "poppy-1330450_960_720.jpg",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pixabay.com/static/uploads/photo/2016/04/15/07/48/poppy-1330450_960_720.jpg"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/bootstrap@3.3.6",
+      "name": "bootstrap",
+      "version": "3.3.6",
+      "purl": "pkg:npm/bootstrap@3.3.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css",
+          "comment": "SHA-384 integrity declared in index.html for this stylesheet",
+          "hashes": [
+            {
+              "alg": "SHA-384",
+              "content": "d6af264c93804b1f23d40bbe6b95835673e2da59057f0c0401af210c3763665a4b7a0c618d5304d5f82358f1a6933b3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "application:HTML5EmptySiteTemplate",
+      "dependsOn": [
+        "file:azuredeploy.json",
+        "file:favicon.ico",
+        "file:index.html"
+      ]
+    },
+    {
+      "ref": "file:index.html",
+      "dependsOn": [
+        "https://pixabay.com/static/uploads/photo/2016/04/15/07/48/poppy-1330450_960_720.jpg",
+        "pkg:npm/bootstrap@3.3.6"
+      ]
+    }
+  ]
+}
